@@ -1,0 +1,200 @@
+.itinerary {
+  padding: 6rem 0;
+  background: white;
+  overflow: hidden;
+}
+
+.itinerary-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.itinerary-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #FFD700, #8B4513);
+  transform: translateX(-50%);
+}
+
+.day-card {
+  position: relative;
+  margin: 3rem 0;
+  width: 45%;
+}
+
+.day-card.left {
+  left: 0;
+  text-align: right;
+}
+
+.day-card.right {
+  left: 55%;
+  text-align: left;
+}
+
+.day-number {
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #8B4513;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.day-card.left .day-number {
+  right: -30px;
+}
+
+.day-card.right .day-number {
+  left: -30px;
+}
+
+.day-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 2px solid #f8f9fa;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.day-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.day-content h3 {
+  color: #8B4513;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.highlight-badge {
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  color: #8B4513;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.activities-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.activities-list li {
+  padding: 0.5rem 0;
+  color: #666;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.activities-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.itinerary-note {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 3rem;
+  border-radius: 20px;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.itinerary-note h3 {
+  color: #8B4513;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.included-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.included-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.included-item .icon {
+  font-size: 1.5rem;
+}
+
+.included-item span:last-child {
+  color: #8B4513;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .itinerary {
+    padding: 4rem 0;
+  }
+  
+  .itinerary-timeline {
+    padding: 2rem 0;
+    max-width: 100%;
+  }
+  
+  .itinerary-timeline::before {
+    left: 30px;
+  }
+  
+  .day-card {
+    width: calc(100% - 80px);
+    left: 80px !important;
+    text-align: left;
+  }
+  
+  .day-number {
+    left: -55px !important;
+    right: auto !important;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .day-content {
+    padding: 1.5rem;
+  }
+  
+  .included-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .itinerary-note {
+    padding: 2rem;
+    margin-top: 3rem;
+  }
+}
